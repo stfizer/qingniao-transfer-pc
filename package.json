@@ -1,0 +1,48 @@
+{
+  "name": "qingniao-transfer-pc",
+  "version": "1.0.0",
+  "description": "青鸟快传 - 同一 Wi-Fi 下的手机电脑极速互传",
+  "main": "src/main/main.js",
+  "author": "Qingniao",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.qingniao.transfer.pc",
+    "productName": "青鸟快传",
+    "copyright": "Copyright © 2026 Qingniao",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "src/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "QingniaoTransfer-${version}-portable.exe"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

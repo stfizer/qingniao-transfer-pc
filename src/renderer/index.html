@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青鸟快传</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" fill="currentColor"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" fill="currentColor"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" fill="currentColor"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 010-5.66l2.83-2.83a4 4 0 015.66 5.66l-1.42 1.41M13.4 10.6a4 4 0 010 5.66l-2.83 2.83a4 4 0 01-5.66-5.66l1.42-1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5-4.1-1.3-7-5.1-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0l-4 4m4-4l4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0l6-6m-6 6l-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-brand">
+        <img class="brand-logo" src="assets/icon.png" alt="" draggable="false">
+        <span class="brand-name">青鸟快传</span>
+        <span class="brand-tag">同一 Wi-Fi 极速互传</span>
+      </div>
+      <div class="titlebar-status" id="titleStatus">
+        <span class="status-dot"></span>
+        <span id="titleStatusText">正在初始化…</span>
+      </div>
+      <div class="window-controls">
+        <button class="win-btn" id="btnMinimize" title="最小化" aria-label="最小化"><svg><use href="#i-min"/></svg></button>
+        <button class="win-btn" id="btnMaximize" title="最大化 / 还原" aria-label="最大化"><svg><use href="#i-max"/></svg></button>
+        <button class="win-btn close" id="btnClose" title="关闭" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+
+    <div class="net-banner hidden" id="netBanner">
+      <svg><use href="#i-alert"/></svg>
+      <span id="netBannerText">未检测到局域网连接，请先连接 Wi-Fi 或路由器。</span>
+    </div>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="me-card">
+          <div class="me-top">
+            <div class="me-avatar"><svg><use href="#i-monitor"/></svg></div>
+            <div class="me-text">
+              <div class="eyebrow">本机 · Windows 电脑</div>
+              <div class="me-name" id="myName">—</div>
+              <div class="me-ip" id="myIp">—</div>
+            </div>
+          </div>
+          <button class="save-location" id="saveLocationBtn" title="更改接收文件的保存位置">
+            <span class="save-ico"><svg><use href="#i-folder"/></svg></span>
+            <span class="save-text">
+              <span class="save-label">接收文件保存到</span>
+              <span class="save-path" id="saveDirText">—</span>
+            </span>
+            <svg class="chev"><use href="#i-chevron"/></svg>
+          </button>
+        </section>
+
+        <section class="devices-panel">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">同一 Wi-Fi</div>
+              <h2>附近设备</h2>
+            </div>
+            <button class="icon-btn" id="refreshBtn" title="重新搜索设备" aria-label="重新搜索设备"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+          <div class="device-list" id="deviceList"></div>
+          <div class="device-empty" id="deviceEmpty">
+            <div class="radar" aria-hidden="true">
+              <span class="radar-ring r1"></span>
+              <span class="radar-ring r2"></span>
+              <span class="radar-ring r3"></span>
+              <span class="radar-core"><svg><use href="#i-wifi"/></svg></span>
+            </div>
+            <p class="empty-title">正在搜索附近设备</p>
+            <p class="empty-sub">请确保另一台设备已打开青鸟快传<br>并连接到同一个 Wi-Fi</p>
+          </div>
+        </section>
+
+        <section class="manual-panel">
+          <div class="manual-title"><svg><use href="#i-link"/></svg><span>手动连接</span></div>
+          <div class="manual-row">
+            <input id="manualIp" type="text" inputmode="decimal" placeholder="对方 IP，如 192.168.1.23" maxlength="15" autocomplete="off" spellcheck="false">
+            <button id="manualConnectBtn" class="btn small primary">连接</button>
+          </div>
+          <p class="manual-hint">找不到设备时，输入对方界面显示的 IP。仅支持同一局域网。</p>
+        </section>
+
+        <div class="sidebar-foot">
+          <svg><use href="#i-shield"/></svg>
+          <span>局域网直连 · 文件不经过外网</span>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div id="disconnectedView" class="welcome-view">
+          <div class="welcome-card">
+            <div class="welcome-art" aria-hidden="true">
+              <svg viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="wa-bg" x1="40" y1="20" x2="420" y2="190" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#E6F9F5"/>
+                    <stop offset="1" stop-color="#D2F1EC"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="230" cy="112" rx="208" ry="88" fill="url(#wa-bg)"/>
+                <circle cx="76" cy="46" r="7" fill="#8FE3D8" opacity=".75"/>
+                <circle cx="398" cy="166" r="10" fill="#B7EFE7" opacity=".85"/>
+                <circle cx="406" cy="44" r="5" fill="#6FD8CB" opacity=".65"/>
+                <g transform="translate(42,60)">
+                  <rect x="0" y="0" width="150" height="98" rx="12" fill="#FFFFFF" stroke="#CDEAE5" stroke-width="2"/>
+                  <rect x="12" y="12" width="126" height="68" rx="7" fill="#F0FBF9"/>
+                  <rect x="25" y="27" width="48" height="6" rx="3" fill="#12A99C"/>
+                  <rect x="25" y="42" width="78" height="5" rx="2.5" fill="#C9E8E3"/>
+                  <rect x="25" y="54" width="60" height="5" rx="2.5" fill="#D8EFEB"/>
+                  <rect x="-14" y="98" width="178" height="10" rx="5" fill="#0F948B"/>
+                  <rect x="53" y="98" width="44" height="4" rx="2" fill="#7AD9CE"/>
+                  <circle cx="129" cy="24" r="12" fill="#0FA99D"/>
+                  <path d="M124 24l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(328,38)">
+                  <rect x="0" y="0" width="78" height="148" rx="16" fill="#FFFFFF" stroke="#CDEAE5" stroke-width="2"/>
+                  <rect x="8" y="10" width="62" height="118" rx="10" fill="#F0FBF9"/>
+                  <rect x="30" y="16" width="18" height="4" rx="2" fill="#C9E8E3"/>
+                  <rect x="20" y="32" width="38" height="5" rx="2.5" fill="#BFE8E2"/>
+                  <rect x="20" y="44" width="26" height="5" rx="2.5" fill="#D8EFEB"/>
+                  <circle cx="39" cy="100" r="20" fill="#0FA99D"/>
+                  <path d="M39 91v18m0 0l-6-6m6 6l6-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <path d="M208 92 C238 50 274 50 312 82" fill="none" stroke="#6FD8CB" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 9"/>
+                <g transform="translate(246,42) rotate(-8)">
+                  <path d="M0 16 L40 0 L24 32 L17 20 Z" fill="#0FA99D"/>
+                  <path d="M40 0 L17 20 L16 30 Z" fill="#7AD9CE"/>
+                </g>
+                <path d="M312 142 C282 178 246 178 210 150" fill="none" stroke="#EFB758" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 9"/>
+                <g transform="translate(242,170)">
+                  <path d="M0 0 L20 8 L11 11 L8 20 Z" fill="#EFB758"/>
+                </g>
+              </svg>
+            </div>
+            <div class="welcome-eyebrow">极速 · 无损 · 不限速</div>
+            <h1>选一台设备，开始互传</h1>
+            <p class="welcome-desc">电脑与手机连接同一个 Wi-Fi，两端都打开青鸟快传，<br>在左侧选择对方并发起连接，对方接受后即可互传文件。</p>
+            <div class="steps">
+              <div class="step">
+                <span class="step-no">01</span>
+                <div><strong>连接同一 Wi-Fi</strong><span>电脑可用网线连接同一路由器</span></div>
+              </div>
+              <div class="step">
+                <span class="step-no">02</span>
+                <div><strong>两端打开软件</strong><span>首次运行先选择保存位置</span></div>
+              </div>
+              <div class="step">
+                <span class="step-no">03</span>
+                <div><strong>选择设备并接受请求</strong><span>连接成功后即可添加文件</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="connectedView" class="connected-view hidden">
+          <div class="peer-bar">
+            <div class="peer-main">
+              <div class="peer-avatar" id="peerAvatar"><svg><use id="peerIconUse" href="#i-phone"/></svg></div>
+              <div class="peer-text">
+                <div class="eyebrow">已连接 · 局域网直连</div>
+                <div class="peer-name" id="peerName">设备</div>
+                <div class="peer-meta" id="peerMeta">—</div>
+              </div>
+            </div>
+            <div class="peer-actions">
+              <span class="direct-pill"><span class="pulse-dot"></span>直连中</span>
+              <button class="btn ghost danger" id="disconnectBtn">断开连接</button>
+            </div>
+          </div>
+
+          <div id="transferPanels" class="transfer-panels"></div>
+
+          <div class="pending-card" id="pendingCard">
+            <div class="drop-overlay" id="dropOverlay">
+              <div><svg><use href="#i-upload"/></svg><strong>松开鼠标，加入待传输列表</strong></div>
+            </div>
+            <div class="pending-head">
+              <label class="check-wrap" title="全选 / 取消全选">
+                <input type="checkbox" id="selectAll"><span class="checkbox"></span>
+              </label>
+              <div class="pending-heading"><h2>待传输文件</h2><span class="count-pill" id="pendingCount">0</span></div>
+              <div class="pending-tools">
+                <button class="text-btn danger" id="deleteSelectedBtn" disabled>删除选中</button>
+                <button class="text-btn" id="clearAllBtn" disabled>清空列表</button>
+              </div>
+            </div>
+            <div class="dropzone" id="dropZone">
+              <div class="pending-empty" id="pendingEmpty">
+                <div class="empty-icon"><svg><use href="#i-upload"/></svg></div>
+                <div class="empty-text">
+                  <strong>把文件拖到这里，或点击添加</strong>
+                  <span>支持一次多选，确认后才会开始传输</span>
+                </div>
+                <button class="btn primary" id="addFilesBtn"><svg><use href="#i-plus"/></svg>选择文件</button>
+              </div>
+              <div class="pending-list hidden" id="pendingList"></div>
+            </div>
+            <div class="send-bar">
+              <div class="send-summary">
+                <span class="summary-label">待发送</span>
+                <div class="summary-values"><strong id="pendingSize">0 B</strong><span id="pendingSummary">0 个文件</span></div>
+              </div>
+              <div class="send-actions">
+                <button class="btn ghost" id="addMoreBtn">继续添加</button>
+                <button class="btn primary big" id="sendBtn" disabled><svg><use href="#i-send"/></svg>开始传输</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalRoot" class="modal-root"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
